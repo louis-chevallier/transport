@@ -57,7 +57,7 @@ def compute(x1=1, y1=2, x2=2, y2=3, x3=3, y3=2, draw=False) :
 
 	#G0 = ot.emd(a, b, M)
 
-	dd = ot.emd(a, b, M, log=True, numIterMax=200_000)
+	dd = ot.emd(a, b, M, log=True) #, numIterMax=200_000)
 	EKON(dd[1]['cost'])
 
 	if False :
@@ -111,9 +111,9 @@ if False :
 if True :
   res = shgo(xcompute, bounds, workers=4)
   pos = res.x
-  np.save(os.path.join(root, "pos.npy"), pos)
-
-pos = np.load(os.path.join(root, "pos.npy"))
+  np.save(os.path.join(root, "pos.npy"), pos, allow_pickle=True)
+  EKOX(pos)
+pos = np.load(os.path.join(root, "pos.npy"), allow_pickle=True)
 
 EKOX(pos)
 
